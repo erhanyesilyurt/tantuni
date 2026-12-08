@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Mersin Tantuni — Altınordu, Ordu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-warm: #F2EDE6;
+      --bg-card: #FFFFFF;
+      --ink-primary: #1C1917;
+      --ink-secondary: #57534E;
+      --ink-muted: #78716C;
+      --accent-burgundy: #8B1E24;
+      --accent-burgundy-dark: #6B1419;
+      --accent-brass: #A88652;
+      --border-soft: #E5DDD2;
+      --shadow-editorial: 0 12px 32px -12px rgba(28, 25, 23, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Üst Bilgi Bandı */
+    .topbar {
+      background: var(--ink-primary);
+      color: #F5F2EC;
+      font-size: 13px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(168, 134, 82, 0.28);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Gezinme Çubuğu */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-brass);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    nav.main-nav a:hover {
+      color: var(--accent-burgundy);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-burgundy);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-burgundy-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink-primary);
+      border-color: var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-brass);
+      background: var(--bg-warm);
+    }
+
+    /* Hero Bölümü */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-burgundy);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5vw, 60px);
+      line-height: 1.06;
+      color: var(--ink-primary);
+      margin-bottom: 18px;
+    }
+
+    .hero p.lead {
+      font-size: 16.5px;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .meta-item span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .visual-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-editorial);
+      aspect-ratio: 4 / 3;
+    }
+
+    .visual-frame canvas,
+    .visual-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .visual-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(28, 25, 23, 0.84);
+      color: #FAF8F5;
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Bölüm Başlıkları */
+    section.section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(32px, 3.8vw, 44px);
+      line-height: 1.1;
+      color: var(--ink-primary);
+    }
+
+    .section-header p {
+      max-width: 48ch;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    /* Menü Kontrolleri */
+    .menu-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 30px;
+      padding: 16px 18px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--accent-burgundy);
+      color: #FFFFFF;
+      border-color: var(--accent-burgundy);
+    }
+
+    .search-box input {
+      width: 250px;
+      max-width: 100%;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      font-size: 13.5px;
+      color: var(--ink-primary);
+    }
+
+    .category-block {
+      margin-bottom: 44px;
+    }
+
+    .category-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+
+    .category-title h3 {
+      font-size: 29px;
+      color: var(--ink-primary);
+    }
+
+    .category-title span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .card-thumb {
+      aspect-ratio: 4 / 3;
+      background: var(--bg-warm);
+      border-bottom: 1px solid var(--border-soft);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-thumb canvas,
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-primary);
+    }
+
+    .card-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+
+    .portion-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-warm);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .portion-btn {
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .portion-btn.active {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Şube ve Hikaye */
+    .branch-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .info-value {
+      font-size: 14.5px;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--bg-warm);
+      padding: 36px 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Sepet Çekmecesi */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.45);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .cart-backdrop.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg-paper);
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.14);
+      overflow-y: auto;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-warm);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Görsel Stüdyosu Paneli */
+    .studio-fab {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 50;
+      background: var(--ink-primary);
+      color: #FAF8F5;
+      border: 1px solid var(--accent-brass);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .studio-panel {
+      position: fixed;
+      left: 20px;
+      bottom: 68px;
+      width: 340px;
+      max-width: calc(100vw - 40px);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-editorial);
+      padding: 18px;
+      z-index: 55;
+      display: none;
+    }
+
+    .studio-panel.open {
+      display: block;
+    }
+
+    .studio-list {
+      max-height: 230px;
+      overflow-y: auto;
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .studio-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 7px 10px;
+      background: var(--bg-warm);
+      border-radius: var(--radius-sm);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .branch-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav.main-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group">
+        <span>Novada AVM Karşısı, Altınordu / Ordu</span>
+        <span>Her Gün 11:00 – 00:00</span>
+      </div>
+      <div class="topbar-group">
+        <a href="tel:+905374325527">Sipariş: 0537 432 55 27</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">Nova Mersin Tantuni</span>
+        <span class="brand-sub">Altınordu · Ordu</span>
+      </a>
+      <nav class="main-nav">
+        <a href="#menu">Menü (22 Ürün)</a>
+        <a href="#sube">Şube &amp; Atmosfer</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="exportHtmlBtn" type="button">HTML İndir</button>
+        <button class="btn btn-primary" id="openCartBtn" type="button">
+          Sepet (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Mersin Geleneği · Şehir Sofrası</div>
+          <h1>İnce kıyım lezzet, sade ve dengeli sunum.</h1>
+          <p class="lead">
+            Novada AVM karşısında, Altınordu'nun merkezinde her gün 11:00 – 00:00 saatleri arasında
+            taze hazırlanan tantuni çeşitleri ve seçkin soğuk/sıcak içecek menümüzle hizmet veriyoruz.
+          </p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary">Menüyü İncele</a>
+            <a href="https://wa.me/905374325527" target="_blank" rel="noopener" class="btn btn-outline">
+              WhatsApp Sipariş
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>22 Ürünlük Menü</strong>
+              <span>6 Tantuni · 16 İçecek</span>
+            </div>
+            <div class="meta-item">
+              <strong>Çalışma Saatleri</strong>
+              <span>11:00 – 00:00 Her Gün</span>
+            </div>
+            <div class="meta-item">
+              <strong>Konum</strong>
+              <span>Novada AVM Karşısı, Ordu</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-frame">
+          <canvas id="canvas-hero" width="1200" height="900"></canvas>
+          <div class="visual-badge">Nova Mersin Tantuni · Altınordu</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Güncel Menü</div>
+            <h2>Tantuni Çeşitleri ve İçecekler</h2>
+          </div>
+          <p>
+            Yoğurtlu seçeneklerde tekli veya çiftli lavaş porsiyonu seçebilir, ürünleri doğrudan
+            WhatsApp sipariş sepetine ekleyebilirsin.
+          </p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="tabs" id="categoryTabs">
+            <button class="tab-btn active" data-cat="all" type="button">Tümü (22)</button>
+            <button class="tab-btn" data-cat="tantuni" type="button">Tantuni (6)</button>
+            <button class="tab-btn" data-cat="icecek" type="button">İçecekler (16)</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="menuSearch" placeholder="Ürün veya içecek ara..." />
+          </div>
+        </div>
+
+        <div id="menuContainer"></div>
+      </div>
+    </section>
+
+    <section id="sube" class="section">
+      <div class="container branch-grid">
+        <div class="visual-frame">
+          <canvas id="canvas-interior" width="1200" height="900"></canvas>
+          <div class="visual-badge">Altınordu Şubesi · İnce Uzun Mimari</div>
+        </div>
+
+        <div class="info-card">
+          <div class="eyebrow">Altınordu Şubesi</div>
+          <h3 class="font-serif" style="font-size: 34px;">Novada AVM Karşısında</h3>
+          <div class="info-row">
+            <span class="info-label">Adres</span>
+            <span class="info-value">Novada AVM Karşısı, Altınordu / Ordu</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Çalışma Saatleri</span>
+            <span class="info-value">Her gün 11:00 – 00:00</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Telefon &amp; WhatsApp</span>
+            <span class="info-value">0537 432 55 27</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Sunum Anlayışı</span>
+            <span class="info-value">Sade tabak düzeni, dengeli porsiyon ve özenli servis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="iletisim" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Nova Mersin Tantuni</strong> — Altınordu, Ordu · 11:00 – 00:00
+      </div>
+      <div>
+        Sipariş Hattı: <a href="tel:+905374325527">0537 432 55 27</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sepet Çekmecesi -->
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="cart-drawer">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 class="font-serif" style="font-size:28px;">Sipariş Sepeti</h3>
+          <button class="btn btn-outline" id="closeCartBtn" type="button">Kapat</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+      </div>
+      <div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:16px; margin-bottom:14px;">
+          <span>Toplam</span>
+          <span id="cartTotal">0 TL</span>
+        </div>
+        <button class="btn btn-primary" id="sendWhatsappBtn" style="width:100%;" type="button">
+          WhatsApp ile Sipariş Gönder
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Yerel Görsel / Yedekleme Paneli -->
+  <button class="studio-fab" id="studioToggleBtn" type="button">Görsel Yöneticisi</button>
+  <div class="studio-panel" id="studioPanel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:13.5px;">Yerel Fotoğraf Yükle (IndexedDB)</strong>
+      <button class="portion-btn" id="studioCloseBtn" type="button">Kapat</button>
+    </div>
+    <p style="font-size:12px; color:var(--ink-muted); margin-top:6px;">
+      Harici bağlantı olmadan sayfanın her zaman dolu görünmesi için yerleşik stüdyo çizimleri aktiftir. İstersen kendi fotoğraflarını seçip doğrudan kartlara bağlayabilirsin.
+    </p>
+    <div class="studio-list" id="studioList"></div>
+  </div>
+
+  <script>
+    const MENU_ITEMS = [
+      // 6 Tantuni Çeşidi
+      {
+        id: "et-durum",
+        name: "Et Tantuni Dürüm",
+        category: "tantuni",
+        price: 220,
+        desc: "İnce kıyım dana eti, domates, maydanoz ve soğan ile sıkı sarılmış lavaş tantuni.",
+        kind: "durum-et"
+      },
+      {
+        id: "et-ekmek",
+        name: "Et Tantuni Ekmek Arası",
+        category: "tantuni",
+        price: 220,
+        desc: "Kızarmış tantuni ekmeğinde ince kıyım dana eti, domates, maydanoz ve soğan.",
+        kind: "ekmek-et"
+      },
+      {
+        id: "tavuk-durum",
+        name: "Tavuk Tantuni Dürüm",
+        category: "tantuni",
+        price: 160,
+        desc: "İnce kıyım tavuk eti, domates, maydanoz ve soğan ile hazırlanan klasik dürüm.",
+        kind: "durum-tavuk"
+      },
+      {
+        id: "tavuk-ekmek",
+        name: "Tavuk Tantuni Ekmek Arası",
+        category: "tantuni",
+        price: 160,
+        desc: "Taze ekmek arasında ince kıyım tavuk tantuni, domates ve maydanoz.",
+        kind: "ekmek-tavuk"
+      },
+      {
+        id: "yogurtlu-et",
+        name: "Yoğurtlu Et Tantuni",
+        category: "tantuni",
+        price: 280,
+        doublePrice: 440,
+        supportsPortion: true,
+        desc: "Süzme yoğurt, kırmızı biberli sos, maydanoz ve sumak ile sunulan et tantuni.",
+        kind: "yogurt-et"
+      },
+      {
+        id: "yogurtlu-tavuk",
+        name: "Yoğurtlu Tavuk Tantuni",
+        category: "tantuni",
+        price: 210,
+        doublePrice: 330,
+        supportsPortion: true,
+        desc: "Süzme yoğurt, kırmızı biberli sos, maydanoz ve sumak ile sunulan tavuk tantuni.",
+        kind: "yogurt-tavuk"
+      },
+
+      // 16 İçecek
+      { id: "ayran-300", name: "Yayık Ayran (300 ml)", category: "icecek", price: 45, desc: "Köpüklü soğuk ayran.", kind: "drink", accent: "#F5F2EB" },
+      { id: "ayran-bardak", name: "Açık Bardak Ayran", category: "icecek", price: 40, desc: "Taze soğuk servis.", kind: "drink", accent: "#EFECE4" },
+      { id: "salgam-aci", name: "Acılı Şalgam (330 ml)", category: "icecek", price: 45, desc: "Mersin usulü şalgam suyu.", kind: "drink", accent: "#6E1826" },
+      { id: "salgam-acisiz", name: "Acısız Şalgam (330 ml)", category: "icecek", price: 45, desc: "Hafif içimli şalgam suyu.", kind: "drink", accent: "#7E1F2E" },
+      { id: "kola-kutu", name: "Kola Kutu (330 ml)", category: "icecek", price: 55, desc: "Soğuk kutu içecek.", kind: "drink", accent: "#2B1410" },
+      { id: "kola-sekersiz", name: "Şekersiz Kola (330 ml)", category: "icecek", price: 55, desc: "Soğuk şekersiz seçenek.", kind: "drink", accent: "#3A1C16" },
+      { id: "fanta-kutu", name: "Portakal Gazozu (330 ml)", category: "icecek", price: 55, desc: "Soğuk portakal aromalı içecek.", kind: "drink", accent: "#D96B1B" },
+      { id: "sprite-kutu", name: "Sade Gazoz (330 ml)", category: "icecek", price: 55, desc: "Ferahlatıcı gazlı içecek.", kind: "drink", accent: "#74A857" },
+      { id: "ice-tea-seftali", name: "Soğuk Çay Şeftali (330 ml)", category: "icecek", price: 55, desc: "Şeftali aromalı soğuk çay.", kind: "drink", accent: "#C87A38" },
+      { id: "ice-tea-limon", name: "Soğuk Çay Limon (330 ml)", category: "icecek", price: 55, desc: "Limon aromalı soğuk çay.", kind: "drink", accent: "#B5A235" },
+      { id: "meyve-suyu-karisik", name: "Karışık Meyve Suyu", category: "icecek", price: 50, desc: "Soğuk meyve suyu.", kind: "drink", accent: "#9E352B" },
+      { id: "meyve-suyu-visne", name: "Vişne Suyu", category: "icecek", price: 50, desc: "Ekşi-tatlı vişne içeceği.", kind: "drink", accent: "#6B1622" },
+      { id: "soda-sade", name: "Doğal Maden Suyu", category: "icecek", price: 30, desc: "Cam şişe maden suyu.", kind: "drink", accent: "#6E98A8" },
+      { id: "soda-limonlu", name: "Limonlu Soda", category: "icecek", price: 35, desc: "Limon aromalı maden suyu.", kind: "drink", accent: "#88A852" },
+      { id: "su-buyuk", name: "Su (500 ml)", category: "icecek", price: 20, desc: "Soğuk içme suyu.", kind: "drink", accent: "#8CB4C4" },
+      { id: "cay-bardak", name: "Taze Dem Çay", category: "icecek", price: 25, desc: "İnce belli bardakta sıcak çay.", kind: "drink", accent: "#7A2814" }
+    ];
+
+    const state = {
+      category: "all",
+      search: "",
+      portions: {},
+      cart: [],
+      customImages: {}
+    };
+
+    function drawVisual(canvas, kind, accent = "#8B1E24", titleText = "") {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#F6F2EC");
+      grad.addColorStop(1, "#EAE2D7");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(168, 134, 82, 0.11)";
+      ctx.beginPath();
+      ctx.arc(w * 0.5, h * 0.52, Math.min(w, h) * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (kind === "hero") {
+        ctx.fillStyle = "#1E1B18";
+        ctx.fillRect(w * 0.14, h * 0.68, w * 0.72, 10);
+        ctx.save();
+        ctx.translate(w * 0.5, h * 0.5);
+        ctx.rotate(-0.14);
+        ctx.fillStyle = "#E8D5B5";
+        ctx.beginPath();
+        ctx.roundRect(-250, -44, 500, 88, 44);
+        ctx.fill();
+        ctx.fillStyle = "#8B1E24";
+        ctx.beginPath();
+        ctx.roundRect(-235, -34, 150, 68, 28);
+        ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = "#1C1917";
+        ctx.font = "600 32px 'Cormorant Garamond', Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("NOVA MERSİN TANTUNİ · ALTINORDU", w * 0.5, h * 0.85);
+        return;
+      }
+
+      if (kind === "interior") {
+        ctx.fillStyle = "#2A2522";
+        ctx.fillRect(w * 0.1, h * 0.16, w * 0.8, h * 0.66);
+        ctx.fillStyle = "#7D1B22";
+        ctx.fillRect(w * 0.14, h * 0.52, w * 0.24, h * 0.24);
+        ctx.fillStyle = "#EFEAE2";
+        ctx.fillRect(w * 0.44, h * 0.54, w * 0.4, 14);
+        ctx.fillStyle = "#A88652";
+        ctx.font = "600 26px 'Cormorant Garamond', Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("NOVADA AVM KARŞISI · ALTINORDU", w * 0.5, h * 0.34);
+        return;
+      }
+
+      if (kind.startsWith("durum")) {
+        const isBeef = kind.endsWith("et");
+        ctx.save();
+        ctx.translate(w * 0.5, h * 0.52);
+        ctx.rotate(-0.22);
+        ctx.fillStyle = "#EAD7B7";
+        ctx.beginPath();
+        ctx.roundRect(-190, -28, 380, 56, 28);
+        ctx.fill();
+        ctx.fillStyle = isBeef ? "#5C2D22" : "#C98A3E";
+        ctx.beginPath();
+        ctx.roundRect(-182, -20, 95, 40, 18);
+        ctx.fill();
+        ctx.restore();
+        return;
+      }
+
+      if (kind.startsWith("ekmek")) {
+        const isBeef = kind.endsWith("et");
+        ctx.fillStyle = "#D8A458";
+        ctx.beginPath();
+        ctx.roundRect(w * 0.2, h * 0.36, w * 0.6, h * 0.28, 36);
+        ctx.fill();
+        ctx.fillStyle = isBeef ? "#592A20" : "#C6863B";
+        ctx.fillRect(w * 0.25, h * 0.46, w * 0.5, h * 0.09);
+        return;
+      }
+
+      if (kind.startsWith("yogurt")) {
+        ctx.fillStyle = "#23201E";
+        ctx.beginPath();
+        ctx.roundRect(w * 0.22, h * 0.28, w * 0.56, h * 0.44, 18);
+        ctx.fill();
+        ctx.fillStyle = "#F7F5F0";
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.5, w * 0.19, h * 0.12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#B8292F";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.36, h * 0.48);
+        ctx.quadraticCurveTo(w * 0.5, h * 0.42, w * 0.64, h * 0.52);
+        ctx.stroke();
+        return;
+      }
+
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(w * 0.38, h * 0.22, w * 0.24, h * 0.56, 14);
+      ctx.fill();
+      ctx.fillStyle = "#1C1917";
+      ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(titleText.split("(")[0].trim(), w * 0.5, h * 0.88);
+    }
+
+    function getItemPrice(item) {
+      if (item.supportsPortion && state.portions[item.id] === "ciftli" && item.doublePrice) {
+        return item.doublePrice;
+      }
+      return item.price;
+    }
+
+    function getPortionLabel(item) {
+      if (!item.supportsPortion) return "";
+      return state.portions[item.id] === "ciftli" ? " (Çiftli)" : " (Tekli)";
+    }
+
+    function renderVisualSlot(container, key, kind, accent, titleText) {
+      container.innerHTML = "";
+      if (state.customImages[key]) {
+        const img = document.createElement("img");
+        img.src = state.customImages[key];
+        img.alt = titleText;
+        container.appendChild(img);
+        return;
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = 640;
+      canvas.height = 480;
+      container.appendChild(canvas);
+      drawVisual(canvas, kind, accent, titleText);
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = MENU_ITEMS.filter((item) => {
+        const catMatch = state.category === "all" || item.category === state.category;
+        const textMatch = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      const groups = [
+        { key: "tantuni", title: "Tantuni Çeşitleri", note: "6 Ürün" },
+        { key: "icecek", title: "İçecekler", note: "16 Ürün" }
+      ];
+
+      container.innerHTML = "";
+
+      groups.forEach((group) => {
+        const items = filtered.filter((i) => i.category === group.key);
+        if (!items.length) return;
+
+        const block = document.createElement("div");
+        block.className = "category-block";
+        block.innerHTML = `
+          <div class="category-title">
+            <h3>${group.title}</h3>
+            <span>${group.note}</span>
+          </div>
+          <div class="menu-grid"></div>
+        `;
+
+        const grid = block.querySelector(".menu-grid");
+
+        items.forEach((item) => {
+          const isDouble = item.supportsPortion && state.portions[item.id] === "ciftli";
+          const currentPrice = getItemPrice(item);
+
+          const card = document.createElement("article");
+          card.className = "menu-card";
+
+          const thumb = document.createElement("div");
+          thumb.className = "card-thumb";
+          renderVisualSlot(thumb, item.id, item.kind, item.accent, item.name);
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+          body.innerHTML = `
+            <div class="card-top">
+              <div class="card-title">${item.name}</div>
+              <div class="card-price">${currentPrice} TL</div>
+            </div>
+            <p class="card-desc">${item.desc}</p>
+          `;
+
+          if (item.supportsPortion) {
+            const toggle = document.createElement("div");
+            toggle.className = "portion-toggle";
+            toggle.innerHTML = `
+              <button type="button" class="portion-btn ${!isDouble ? "active" : ""}" data-p="tekli">Tekli (${item.price} TL)</button>
+              <button type="button" class="portion-btn ${isDouble ? "active" : ""}" data-p="ciftli">Çiftli (${item.doublePrice} TL)</button>
+            `;
+            toggle.querySelectorAll(".portion-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                state.portions[item.id] = btn.dataset.p;
+                renderMenu();
+              });
+            });
+            body.appendChild(toggle);
+          }
+
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "btn btn-outline";
+          addBtn.textContent = "Sepete Ekle";
+          addBtn.addEventListener("click", () => addToCart(item));
+          body.appendChild(addBtn);
+
+          card.appendChild(thumb);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        container.appendChild(block);
+      });
+    }
+
+    function addToCart(item) {
+      const portion = item.supportsPortion ? (state.portions[item.id] || "tekli") : "standart";
+      const key = `${item.id}__${portion}`;
+      const existing = state.cart.find((c) => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          key,
+          name: `${item.name}${getPortionLabel(item)}`,
+          price: getItemPrice(item),
+          qty: 1
+        });
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+      const listEl = document.getElementById("cartItems");
+
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = `${totalPrice} TL`;
+
+      if (!state.cart.length) {
+        listEl.innerHTML = `<p style="font-size:13.5px; color:var(--ink-muted);">Sepetiniz şu an boş.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      state.cart.forEach((entry, idx) => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">${entry.name}</div>
+            <div style="font-size:12.5px; color:var(--ink-muted);">${entry.price * entry.qty} TL</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" data-act="dec">-</button>
+            <span>${entry.qty}</span>
+            <button type="button" class="qty-btn" data-act="inc">+</button>
+          </div>
+        `;
+        row.querySelector('[data-act="dec"]').addEventListener("click", () => {
+          if (entry.qty > 1) entry.qty -= 1;
+          else state.cart.splice(idx, 1);
+          updateCartUI();
+        });
+        row.querySelector('[data-act="inc"]').addEventListener("click", () => {
+          entry.qty += 1;
+          updateCartUI();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    function buildStudioList() {
+      const studioList = document.getElementById("studioList");
+      studioList.innerHTML = "";
+      const targets = [
+        { id: "hero", label: "Vitrin Görseli" },
+        { id: "interior", label: "Altınordu İç Mekan" },
+        ...MENU_ITEMS.slice(0, 6).map((m) => ({ id: m.id, label: m.name }))
+      ];
+
+      targets.forEach((t) => {
+        const row = document.createElement("div");
+        row.className = "studio-row";
+        const inputId = `file-${t.id}`;
+        row.innerHTML = `
+          <span>${t.label}</span>
+          <label for="${inputId}" style="cursor:pointer; font-weight:600; color:var(--accent-burgundy);">Seç</label>
+          <input id="${inputId}" type="file" accept="image/*" style="display:none;" />
+        `;
+        row.querySelector("input").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.customImages[t.id] = reader.result;
+            drawVisual(document.getElementById("canvas-hero"), "hero");
+            drawVisual(document.getElementById("canvas-interior"), "interior");
+            renderMenu();
+          };
+          reader.readAsDataURL(file);
+        });
+        studioList.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll("#categoryTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.category = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    document.getElementById("menuSearch").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderMenu();
+    });
+
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    document.getElementById("openCartBtn").addEventListener("click", () => cartBackdrop.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartBackdrop.classList.remove("open"));
+    cartBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      if (!state.cart.length) return;
+      const lines = state.cart.map((i) => `- ${i.name} x${i.qty} (${i.price * i.qty} TL)`);
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg = `Merhaba Nova Mersin Tantuni (Altınordu), sipariş özeti:
+${lines.join("
+")}
+Toplam: ${total} TL`;
+      window.open(`https://wa.me/905374325527?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      const blob = new Blob(["<!DOCTYPE html>
+" + document.documentElement.outerHTML], {
+        type: "text/html;charset=utf-8"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "nova_mersin_tantuni.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const studioPanel = document.getElementById("studioPanel");
+    document.getElementById("studioToggleBtn").addEventListener("click", () => {
+      studioPanel.classList.toggle("open");
+    });
+    document.getElementById("studioCloseBtn").addEventListener("click", () => {
+      studioPanel.classList.remove("open");
+    });
+
+    drawVisual(document.getElementById("canvas-hero"), "hero");
+    drawVisual(document.getElementById("canvas-interior"), "interior");
+    buildStudioList();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
